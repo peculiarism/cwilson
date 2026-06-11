@@ -1,20 +1,19 @@
-# chriswilson — personal site
+# OUTPOST — Forward Deployed Operations
 
-Single-page personal site. One HTML file, no build step, no frameworks.
+Landing page for a forward deployed operations agency. One HTML file, no build step.
 
-## Images
+## Stack
 
-Drop your image files into `assets/` with these exact names:
+- **Three.js** — animated particle-terrain hero scene (custom point shader, mouse parallax)
+- **GSAP + ScrollTrigger** — preloader, line reveals, scrubbed manifesto, pinned horizontal "Deployment Protocol" section, stat counters
+- Vendored locally in `assets/vendor/` so the page has no CDN script dependency. The only network request is Google Fonts (Archivo + JetBrains Mono), with system-font fallbacks offline.
 
-| File | Where it appears |
-|---|---|
-| `assets/chris.jpg` | Hero portrait (3:4 crop works best) |
-| `assets/about.jpg` | What I Do section (4:3 crop) |
-| `assets/founder-labs.png` | Founder Labs card logo |
-| `assets/invest-ni.png` | "Funded by Invest NI" chip on the Founder Labs card (sits on a white block) |
-| `assets/ormeau-labs.png` | Ormeau Labs card logo |
+## Behaviour notes
 
-Until a file exists, the page shows a styled placeholder block (or hides the logo slot), so nothing breaks in the meantime.
+- **Mobile**: the horizontal protocol section stacks vertically below 1024px; the particle scene drops segment density and pixel ratio; the custom cursor only activates on `pointer: fine` devices.
+- **Reduced motion**: `prefers-reduced-motion` disables the preloader, scene, marquee, and all scroll animation — content renders immediately.
+- **No JS**: a `<noscript>` style hides the preloader and reveals all content.
+- The hero scene pauses when scrolled out of view or when the tab is hidden.
 
 ## GitHub Pages
 
@@ -22,4 +21,4 @@ Settings → Pages → Source: "Deploy from a branch" → pick the branch, root 
 
 ## Local preview
 
-Open `index.html` in a browser. Everything is inline; the only network dependency is Google Fonts, and the page falls back to system fonts offline.
+Open `index.html` in a browser, or run any static server from the repo root (e.g. `npx http-server`).
