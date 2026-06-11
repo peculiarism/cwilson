@@ -1,20 +1,22 @@
-# chriswilson — personal site
+# chriswilson — Forward Deployed Operations
 
-Single-page personal site. One HTML file, no build step, no frameworks.
+Single-page landing site. One HTML file, no build step, no frameworks, **zero external runtime dependencies** — everything (fonts, GSAP, Three.js) is vendored locally, so it works offline and loads fast.
 
-## Images
+## Stack
 
-Drop your image files into `assets/` with these exact names:
-
-| File | Where it appears |
+| Piece | What it does |
 |---|---|
-| `assets/chris.jpg` | Hero portrait (3:4 crop works best) |
-| `assets/about.jpg` | What I Do section (4:3 crop) |
-| `assets/founder-labs.png` | Founder Labs card logo |
-| `assets/invest-ni.png` | "Funded by Invest NI" chip on the Founder Labs card (sits on a white block) |
-| `assets/ormeau-labs.png` | Ormeau Labs card logo |
+| `assets/vendor/three.min.js` (r158) | "Signal terrain" — the animated WebGL particle field in the hero |
+| `assets/vendor/gsap.min.js` + `ScrollTrigger.min.js` (3.12.7) | Hero entrance, scroll reveals, word-by-word mission scrub, stat counters, magnetic buttons |
+| `assets/fonts/space-grotesk-*.woff2` | Space Grotesk display font (latin, 400/500/700) |
 
-Until a file exists, the page shows a styled placeholder block (or hides the logo slot), so nothing breaks in the meantime.
+## Behaviour notes
+
+- **Mobile friendly** — fluid type via `clamp()`, all grids collapse, fewer particles + larger point size on small screens, custom cursor and magnetic buttons only activate on `pointer: fine` devices.
+- **`prefers-reduced-motion`** — all animation is skipped, the WebGL field renders a single static frame, and every piece of content is visible without JS.
+- **Graceful degradation** — if WebGL or JS fails, the page is fully readable; nothing is hidden by default.
+- The hero render loop pauses when the hero scrolls off-screen (battery friendly).
+- The nav clock shows live Belfast time (`Europe/London`).
 
 ## GitHub Pages
 
@@ -22,4 +24,4 @@ Settings → Pages → Source: "Deploy from a branch" → pick the branch, root 
 
 ## Local preview
 
-Open `index.html` in a browser. Everything is inline; the only network dependency is Google Fonts, and the page falls back to system fonts offline.
+Open `index.html` in a browser, or `python3 -m http.server` from the repo root. No network needed.
